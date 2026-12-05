@@ -1,0 +1,211 @@
+Institute of Information Technology and Intelligent Systems
+Abstract 
+To clarify the concept of game balance and develop an approach for automating routine tasks when working with a game economy, data analysis and experimentation methods were applied. 
+Based on the analysis of existing definitions, a special case of mathematical balance and a generalized designer’s definition of game balance were identified. 
+By analyzing existing approaches to game balancing and testing, a vision of our own solution was developed. 
+Based on the conclusions obtained, an approach to balancing automation within a game prototype generator is proposed. 
+As an interim result, the updated structure and workflow of the game prototype generation tool are presented. 
+The prospects for further research in this area are described. Keywords: game balance, mathematical balance, automatic game balancing, Machinations, game prototype generation. 
+
+INTRODUCTION 
+In both scientific and commercial directions of game development, a multifaceted understanding has formed about what balance is, how to work on it, and how to automate routine actions during the testing phase of a game’s economic system. 
+This paper reviews different definitions of game balance and presents the distinction between the specific concept of mathematical balance and the generalized designer’s concept of game balance.
+An effective and currently the only practical tool for creating an economic system of a game outside of game engines is the Machinations platform [1]. 
+To demonstrate the efficiency of this tool compared to traditional documentation methods, the results of several experiments are presented below. 
+As a result, our own vision of automating the game balancing process in a non-trivial way was formed, using data generated from text in natural language. 
+The chosen functionality is necessary for the work of the game prototype generator, presented in some of our earlier works [2–10]. 
+The main achievement of this work is that based on the conducted analysis, the results of experiments are presented, as well as plans for further development of the tool, aimed at solving resource optimization issues in the development of game and interactive projects. 
+The first section provides a literature review related to defining 'game balance.' 
+The second section examines the developed game balancing tools. 
+The third section describes the online editor for dynamic mathematical balancing of computer games, Machinations, and presents the results of two experiments proving its effectiveness. 
+The fourth section outlines our vision of automating the game balancing process for the work of the game prototype generator tool and formulates development prospects. 
+In conclusion, the results of the work are summarized, and it is concluded that tasks like balancing a game prototype can be automated, which will significantly improve the quality of artifacts in the concept creation stage. 
+
+DEFINING GAME BALANCE
+There is no unified opinion on what game balance is, nor on practices for working with it. 
+However, such balance directly affects a game's success. 
+It determines whether players will enjoy the process, stay engaged with the project for a long time, and recommend it to friends [11]. 
+In a 2019 review article [12], a semantic analysis of the term 'game balance' was conducted based on a dozen definitions. 
+Let's look at some of them in chronological order to trace the development of the meaning of this concept.
+Let's start with 2005. 
+In the book [13] by Richard Rouse III, a lead designer and writer for Ubisoft and Microsoft Studios, the topic of game balance is occasionally brought up in interviews with game designers. 
+From the context, it becomes clear that they’re talking about mathematical balance. 
+The essence of this component of a game project is to align the values of parameters involved in gameplay so that it’s not only interesting but also comfortable for players. 
+Beyond that, using level design as an example, the author concludes that interactivity, storytelling, level progression, and other aspects of a game are interconnected and should support each other, not disrupt each other, and "be in balance" in a broader sense.  
+
+In 2010, Ian Schreiber, co-founder of Global Game Jam and associate professor in the Department of Interactive Games and Media at Rochester Institute of Technology, stated in his blog "Game balance concepts" that nearly every game has parameters that can be quantitatively measured [14]. 
+In this work, the topic of mathematical game balance is explored in detail with examples. 
+However, the author adds that the numerical values of parameters involved in a game only make sense in context, meaning they depend on the current narrative event. 
+Additionally, he advises taking into account the availability of information to players, their ability to process information, expectations, and even external factors. 
+All of this affects perception, and therefore the gameplay experience.  
+
+Novak in his book [15] in 2012, like other authors Rollings and Adams in their book [16] in 2003, note the dependency of game balance on player skill, but also distinguish between static and dynamic balance. 
+Static balance includes the rules, numbers, relationships, and interactions that arise during gameplay. 
+In turn, dynamic balance illustrates how players influence the static balance with their actions in real time. 
+Interestingly, on the YouTube channel "Extra Credits" in their 2012 video "Perfect imbalance – why unbalanced design creates balanced play," it’s shown that light game imbalance motivates favoring new behavioral strategies, meaning learning occurs through a mild sense of discomfort [17].
+The founder of Ludeon Studios, Tynan Sylvester, in his 2013 book [18], voiced the idea that it’s impossible to create a game where players with different skill levels could have an equal chance of success. 
+Designers need to focus on their target audience to create something they can handle. 
+So, at the core of gameplay should be fair play. 
+At the same time, it’s important for a game to offer different strategies so players can make informed choices between them. 
+However, any balance is useless if it ruins the narrative, flow, pacing, accessibility, and clarity of the rules. 
+Carnegie Mellon University game design professor Jesse Schell, in his award-winning 2015 book [19], gathered a huge amount of knowledge on game design. 
+His work highlights the contradictory phenomena of challenge and success, skill and luck. 
+By balancing, he means focusing on the target audience. 
+The wording is general and vague, but it clearly shows that game balance means providing the right challenges in different contexts. 
+This often happens in the gaming industry since it’s rare to find two projects made the same way. 
+Several academic papers based on practitioners’ opinions are devoted to the theoretical and practical study and expansion of the concept of game balance. 
+For example, in a 2006 article [11], the authors conclude that good game balance keeps players engaged longer. 
+This work outlines the requirements for dynamic balance, which is comfortable for players: the game adapts to players’ starting skill levels, to their skill growth, and remains believable. 
+In a later work [20] from 2018, the authors link adaptive game balance to emotions, arguing that players enjoy a game if it provides pleasure rather than boredom or frustration 
+    (seemingly obvious, but there are plenty of examples that don’t follow the so-called dopamine loop – dependence on pleasure).
+Based on the analysis of the mentioned definitions, we can create the following picture: a game is balanced if its difficulty depends on the skills of the target audience. 
+Ideally, it should adapt to the players during the game. 
+However, it is important that the game poses a challenge so that players feel a sense of achievement. 
+Mathematical balance cannot be considered separately from other parts of the game (interactivity, narrative, level progression, etc. [13]); everything is connected and forms the context. 
+Accordingly, all parts of the game must be balanced. 
+The game should be enjoyable, fair, honest, and not cause excessive frustration or boredom. 
+The game should offer different strategies, rather than encouraging players to use familiar tactics. 
+It’s also fair to mention that game balance is a design tool, and if developers intentionally want to create a state of discomfort, they can accordingly greatly decrease or increase the game's difficulty. 
+Based on the above points, we highlight the following definitions of mathematical and game balance. 
+Mathematical balance is expressed in the parameters and functions within the mathematical model of the game, in its economic system. 
+In other words, mathematical balance is often referred to as the game's economy. 
+Game balance involves the context upon which mathematical balance depends. 
+The context can include parts of the narrative (scenario), unique game events, common-sense rules, or the objective perception of the game situation by the designer or player. 
+
+AUTOMATION OF TESTING AND BALANCING 
+Related Works 
+Testing games, and specifically the enforcement of rules embedded in mathematical and game balance, is best done with a large audience. 
+However, testing game systems using automated tests is often impossible since each game usually represents a unique product. 
+Nevertheless, methods for automating game testing and balancing already exist. 
+Let’s look at some works that illustrate how these approaches function.
+To find possible game strategies, a co-evolutionary method is used. 
+This method was tested in the game "Capture the Flag" [21]. 
+To optimize testing, the gaming process can be formalized [22]. 
+However, this approach is local and cannot be scaled to other games. 
+Thanks to generative modeling, it's possible to create player archetypes and then test games using Monte Carlo Tree Search with synthetic AI testers. 
+This approach was applied to the game Dungeon Crawl [23]. 
+Additionally, Monte Carlo Tree Search has been used for balancing stochastic games [24] as well as tower defense games [25]. 
+Balancing is also possible with AI evolutionary algorithms. 
+This method showed its effectiveness in arcade games like Ms. Pac-Man and the RTS StarCraft [26]. 
+A multi-objective evolutionary algorithm was used to balance the card game Top Trumps [27]. 
+Work on mathematical balancing is possible through modeling the relationship between game dynamics and mechanics. 
+The evaluation of game dynamics can be based on Koopman operator methods [28]. 
+The difficulty of non-deterministic match-3 puzzle games can be predicted using convolutional neural networks [29]. 
+For working on the mathematical balance of the turn-based strategy game Com Pet, a genetic algorithm was created [30]. 
+For a shooter with a fixed game duration, evolutionary computation was used to generate balanced levels [31]. 
+Intelligent agents can be created using various player behavior-based technologies. 
+In one of the latest studies [32], the authors note that previous approaches in game testing automation mostly solve the problem using heuristic and generalized methods, optimizing player behavior data in the form of unrealistic archetypal AI agents — which doesn't meet the need for diverse testing. 
+In contrast, the authors propose a deep player behavior modeling approach, Deep Player Behavior Modeling (DPBM), which is based on the idea that intelligent agents have individuality that better imitates real player behavior. 
+Training is done on game data from Aion [33].
+Interestingly, in most studies, their authors conclude that the mathematical balance depends on the context of a specific game. 
+That's why it's so interesting to analyze work in the field of interactive digital storytelling, where context is primary. 
+For example, you can balance events occurring in a game based on the player's biosignals [34]. 
+Expectations in this case are met using an emotion model. 
+The conclusion that can be drawn from analyzing existing approaches is as follows: the authors of the cited approaches [21–34] tend to favor using AI and recognize that mathematical balance depends on context. 
+Game balance includes both the game's mathematical model and player reactions, which in turn affect this model.  
+
+**Machinations for Creating Mathematical Balance**  
+Currently, the only platform for developing and forecasting game economies and systems for premium, free-to-play, and play-to-earn games is the Machinations tool [1]. 
+It was developed by a group of experienced game developers and is designed to create and reproduce the dynamic mathematical balance of a game. 
+The tool allows you to design, balance, and model the game economy as dynamic diagrams that can be replayed to see system changes in real time.  
+
+The way Machinations works should be supported with a concrete example. 
+Diagram [35] illustrates the behavior of two NPCs from the game *The Elder Scrolls V: Skyrim* [36]. 
+The first is from the smallest settlement, Winterhold, and the second is from Whiterun, the largest and most populated. 
+In the mentioned study, two ways of working are compared: documenting NPC behavior requirements and creating diagrams in Machinations. 
+One example of a diagram illustrates the behavior of an NPC whose actions do not depend on the time of day.
+Figure 1 schematically shows the following: each day lasts 1440 minutes, which is exactly the amount of resource that comes from the available source into the accumulator (pool) at the start of the day. 
+Every minute, one unit of time resource is consumed. 
+Since any number is greater than zero, the only resource in the second pool will constantly remain in the same state, and the NPC's behavior will stay consistent throughout the day. 
+Figure 1. Example of a simple balance diagram
+
+In a fragment of complex NPC behavior, it is shown how the resource day after day moves through the same scenario steps at exactly the same time (Fig. 2), which illustrates the NPC exhibiting the same behavior every day. 
+After evaluating the time spent building the diagram in the Machinations editor and manually documenting the game balances, conclusions were made about the efficiency of using diagrams. 
+Also, diagrams allow you to ditch bulky text documents, offering maximum representativeness.
+
+Machinations for automating mathematical balance
+
+Another experiment showed that Machinations gives good results for automating the balancing of an existing game economy [37].
+
+NPC (short for Non-Player Controller) – a game character that has its own behavior logic.
+
+For this, a diagram was created for a specific game mechanic – the bleeding a character suffers as a result of being wounded during a battle in the tabletop role-playing game Dungeons and Dragons [38].
+Fig. 2. Example of a complex balance chart. 
+In Fig. 3, the following is shown schematically: damage from bleeding, chance to weaken or stop bleeding, damage from enemy attacks, and chance of enemy attacks hitting. 
+The balance of the chart is evaluated based on the number of combat turns. 
+The constructed chart was automatically balanced to the desired state through multiple simulations of gameplay and adjustments. 
+Fig. 3. Balance chart of the bleeding mechanic. 
+The 'medicine roll' pool checks the medical skills of a character who is bleeding. 
+If the check shows the presence of such skills, the bleeding decreases. 
+Otherwise, the bleeding increases.
+Fig. 4. Bleeding mechanics in the overall diagram. 
+The Pool 'bleed dice count' determines exactly how much blood the player will lose. 
+This component is responsible for conveying information about how much damage the player takes from bleeding. 
+In Machinations, you can send the necessary parameters to adjust the diagram and balance the game (Fig. 4). 
+To ensure the quality of the generated values, the algorithm checks the received data and modifies them in certain steps until the values meet the balance rules. 
+So, in the described experiment, after simulating 40 combat situations, the average fight duration was seven steps. 
+Automatic generation and balance checking took just over three hours, while manual verification could drag on for days or even weeks.
+The experiment allows us to conclude that automatic balancing significantly reduces development time and improves the quality of the outcome. 
+
+INTEGRATION OF THE BALANCING TOOL INTO THE GAME PROTOTYPE GENERATOR 
+The two experiments described above showed that dynamic diagrams of mathematical balance are effective, save development time, and do not require deep technical knowledge or skills. 
+During the development of the game prototype generation tool, described in several works [2, 4, 6, 9], approaches were developed for automating content creation based on data taken from text documentation. 
+Practical experience in game balancing shows that documenting the mathematical functions that make up the game economy happens in the same way as specifying requirements for visuals or code – through text. 
+Moreover, the context links form dependencies between numerical values. 
+For example, from the sentence "the closer the character is to death, the harder their hits" one can extract the following dependency: "the less health the player character has, the more damage their strikes deal to enemy characters." 
+To consider a more complex example, a ready Machinations diagram, recognized by the open community (the Machinations community) as correct [39], is needed. 
+The essence of this diagram is that certain resources can be used to build buildings and other game objects. 
+There are five recipes in total in the diagram. 
+Moreover, there is a dependency between them: some are unavailable until a previous one has been used. 
+If this diagram were one of the output files of the game prototype generator, the input text in natural language, which describes the essence in an artistic form, could be as follows: "The player stands by the river. 
+Next to him is a storage with planks. 
+The player builds a bridge from the planks and crosses the river. 
+The player gathers stones and builds a house from them. 
+Then he attaches a terrace to the house made of planks and stones. 
+After that, the player creates an arch for the exit from the terrace using planks and stone. 
+From the leftover planks, the player assembles a bench."
+In the illustration, the resources and recipes mentioned in the text are labeled accordingly (Fig. 5). 
+Fig. 5. Diagram of resources and recipes. 
+Let's analyze the updated structure of the scenario prototype generation tool from the perspective of game balance (Fig. 6).
+
+Fig. 6. Structure of the scenario prototype generation tool. 
+The tool takes a set of text documents as input. 
+The first stage the test goes through is recognizing entities and the relationships between them. 
+Earlier works highlighted locations, characters, and scenario artifacts, all the possible objects without which the narrative is impossible [2, 40, 41]. 
+This task is solved using classic NLP methods. 
+However, it is possible to expand the parameters being analyzed. 
+For example, using characteristic epithets like "powerful attack," "quick strike," "dodge," etc., you can formalize the parameters of buffs and abilities available to the player in the current context of events. 
+Thus, it is assumed that the documentation contains all the information needed for analysis. 
+Translating this information into the language of parameters and functions greatly simplifies programming and game implementation.
+At first, the decision to assign a particular game balance scheme for the current context can be made by picking the most suitable template from an existing set. 
+Later on, this step can be fully automated. 
+The parameters extracted for game balance can be filled in automatically in a random order, and such data is enough for testing. 
+Eventually, by studying a large number of existing systems, it will be possible to assign values more meaningfully. 
+Machine learning algorithms are appropriate for this. 
+And finally, the resulting game balance model can be implemented as logic and code using visual programming tools and ready-made libraries. 
+Despite the ambitious idea of generating games from text, it’s important to remember that an honest view of automated generation of digital content is, first and foremost, tolerance toward generation artifacts and inaccuracies. 
+Automation doesn’t necessarily solve the problem of producing high-quality content, but it can speed up the prototyping stage, which allows for using a minimal number of specialists. 
+The need to delegate routine work exists in any company producing interactive projects. 
+This is confirmed by the experience of the authors of the article. 
+Any creative project stalls at the stage when there’s uncertainty about what the right or winning solution for the task will be. 
+Attempts to manipulate parameters have already been made in published works [9, 40–42]. 
+Success in completing small tasks suggests that in the future, local tasks can be combined under a comprehensive multi-component tool, capable of replacing—and in some cases offering a new way to approach—development and prototyping tasks.
+
+CONCLUSION 
+Determining game balance is multifaceted. 
+Notably, mathematical balance should not exist outside of context; it should depend on the scenario and game design. 
+The dependence of the game's economic values and the narrative mood allows players to have a comfortable and engaging experience. 
+Nowadays, there are many approaches to working on game balance. 
+Most of them use AI technologies. 
+Balancing approaches are aimed both at the game development processes and at the processes of creating the game narrative. 
+Several experiments have shown that an effective way to balance is working with the Machinations tool. 
+Its potential can be used to automate testing and adjusting mathematical balance (game economy). 
+Moreover, its use in the game prototype generation pipeline makes it an integral part of optimizing the game design phase. 
+Based on the analysis of current sources, an understanding has been obtained on how to integrate an automatic balancing function into a game prototype generation tool. 
+An updated structure of the tool's operation has been presented. 
+The following four future tasks define the goal of developing an automatic game balance generation function based on natural language text: 
+1. creating algorithms adapted for interactive project development to process game documentation to extract parameters and composite mathematical functions from natural language text; 
+2. processing the extracted data to generate a game economy dependent on the narrative context; 
+3. creating algorithms for automatic balancing of the game model based on intelligent testing;
+4. Implementing the obtained game balance as game logic into the game projects that come out of the game prototype generation tool. 
+It should also be noted that, once completed, the automatic game balancing tool will drastically reduce development resources, especially for independent developers, and also improve the quality of digital content. 
